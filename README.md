@@ -134,7 +134,9 @@ Versi toolchain: JDK 17 · Gradle 8.7 · AGP 8.4.2 · Kotlin 1.9.24 · compileSd
 │       │   └── RouterFiles.kt     # Script + log di /sdcard/9router
 │       └── res/                   # Layout, strings (Indonesia), ikon, tema
 ├── gradle/wrapper/                # Gradle wrapper
-├── termux/9r-helper.sh            # Salinan script untuk pemakaian manual di Termux
+├── termux/
+│   ├── 9r-helper.sh               # Script pembantu manual (install/start/stop/status)
+│   └── shortcuts/                 # Shortcut layar utama via Termux:Widget
 └── README.md
 ```
 
@@ -149,6 +151,30 @@ cp termux/9r-helper.sh ~ && chmod +x ~/9r-helper.sh
 ~/9r-helper.sh status     # cek status
 ~/9r-helper.sh stop       # hentikan
 ```
+
+## Shortcut di layar utama (tanpa aplikasi)
+
+9router dapat dijalankan/dihentikan langsung dari **ikon di layar utama** memakai **Termux:Widget** — tanpa membuka aplikasi 9Router Mobile maupun Termux.
+
+1. Pasang **Termux:Widget** dari sumber yang **sama** dengan Termux Anda (tanda tangan APK harus cocok):
+   - F-Droid: <https://f-droid.org/packages/com.termux.widget/>
+   - GitHub: <https://github.com/termux/termux-widget/releases>
+2. Di Termux, jalankan satu baris berikut untuk memasang 3 script shortcut dari repo ini ke `~/.shortcuts/tasks/`:
+
+   ```bash
+   curl -fsSL "https://raw.githubusercontent.com/afiashidqia89-ops/Xtools/main/termux/shortcuts/install-shortcuts.sh" -o is.sh && bash is.sh && rm is.sh
+   ```
+
+3. Di layar utama: tekan lama area kosong → **Widget** → **Termux:Widget** → seret widget **Shortcuts** → pilih **9router-mulai**. Ulangi untuk **9router-berhenti** dan **9router-dashboard**.
+4. Tekan ikonnya — script jalan di latar belakang dan hasilnya muncul sebagai notifikasi singkat (tanpa jendela terminal).
+
+| Shortcut | Fungsi |
+| --- | --- |
+| `9router-mulai` | Wake-lock + `9router --tray --skip-update` di latar belakang (tetap hidup terus) |
+| `9router-berhenti` | Matikan proses server + lepaskan wake-lock |
+| `9router-dashboard` | Buka `http://127.0.0.1:20128/dashboard` di browser |
+
+Agar server benar-benar hidup terus: **Pengaturan → Aplikasi → Termux → Baterai → Tanpa batasan**, dan jangan swipe-close Termux. Untuk menyala otomatis saat HP dihidupkan, pasang **Termux:Boot** lalu salin script yang sama ke `~/.termux/boot/`.
 
 ## Troubleshooting
 
