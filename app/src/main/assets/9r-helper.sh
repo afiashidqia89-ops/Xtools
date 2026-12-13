@@ -42,16 +42,34 @@ is_running() {
 
 cmd_install() {
   log "Memeriksa Node.js ..."
-  if ! command -v node >/dev/null 2>&1; then
-    log "Memperbarui indeks paket Termux ..."
+  if command -v node >/dev/null 2>&1 && node -v >/dev/null 2>&1; then
+    log "Node $(node -v) siap"
+  else
+    # Node belum ada ATAU rusak (mis. "cannot locate symbol" karena libc++ lama).
+    # Perbarui seluruh paket Termux dulu agar pustaka cocok dengan Node terbaru.
+    log "Memperbarui seluruh paket Termux (bisa 5-15 menit) ..."
     pkg update -y >>"$LOG" 2>&1 || true
+    DEBIAN_FRONTEND=noninteractive pkg upgrade -y \
+      -o Dpkg::Options::="--force-confold" >>"$LOG" 2>&1 || true
     log "Memasang Node.js LTS (bisa beberapa menit) ..."
-    pkg install -y nodejs-lts >>"$LOG" 2>&1 \
-      || { log "ERROR: gagal memasang Node.js - lihat detail di log bawah"; exit 1; }
+    if command -v node >/dev/null 2>&1; then
+      # node ada tapi rusak -> pasang ulang paketnya
+      pkg reinstall -y nodejs-lts >>"$LOG" 2>&1 \
+        || { log "ERROR: gagal memasang ulang Node.js - lihat detail di log bawah"; exit 1; }
+    else
+      pkg install -y nodejs-lts >>"$LOG" 2>&1 \
+        || { log "ERROR: gagal memasang Node.js - lihat detail di log bawah"; exit 1; }
+    fi
+    node -v >/dev/null 2>&1 \
+      || { log "ERROR: Node terpasang tetapi tidak bisa dijalankan. Coba: termux-change-repo lalu pkg reinstall -y nodejs-lts"; exit 1; }
+    log "Node $(node -v) siap"
   fi
-  log "Node $(node -v) siap"
   log "Memasang / memperbarui paket 9router via npm ..."
-  npm install -g 9router >>"$LOG" 2>&1 \
+  # npm baru (2026) memblokir skrip postinstall secara default; izinkan
+  # khusus untuk 9router (postinstall menyiapkan runtime sqlite). Bila
+  # npm lama tidak mengenal flag ini, lanjut tanpa flag.
+  npm install -g --allow-scripts=9router 9router >>"$LOG" 2>&1 \
+    || npm install -g 9router >>"$LOG" 2>&1 \
     || { log "ERROR: gagal memasang 9router - lihat detail di log bawah"; exit 1; }
   log "INSTALL_SELESAI"
 }
@@ -66,8 +84,11 @@ cmd_start() {
     cmd_install
   fi
   command -v termux-wake-lock >/dev/null 2>&1 && termux-wake-lock
-  log "Menjalankan 9router di latar belakang ..."
-  nohup 9router >>"$LOG" 2>&1 &
+  # --tray: mode latar belakang resmi 9router (abaikan SIGHUP, tanpa menu
+  # interaktif). Tanpa ini, launcher membuka menu TUI dan mati saat sesi
+  # Termux ditutup, sehingga ikut mematikan server.
+  log "Menjalankan 9router di latar belakang (mode tray) ..."
+  nohup 9router --tray --skip-update >>"$LOG" 2>&1 &
   echo $! > "$PIDFILE"
   disown 2>/dev/null || true
   sleep 3

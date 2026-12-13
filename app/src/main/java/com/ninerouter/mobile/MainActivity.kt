@@ -50,6 +50,7 @@ class MainActivity : AppCompatActivity() {
     private var startingUntil = 0L
     private var currentTab = TAB_DASHBOARD
     private var webviewLoadedOnce = false
+    private var lastRunning = false
 
     private val uiHandler = Handler(Looper.getMainLooper())
 
@@ -155,7 +156,9 @@ class MainActivity : AppCompatActivity() {
             viewDashboard.visibility = if (currentTab == TAB_DASHBOARD) View.VISIBLE else View.GONE
             viewLog.visibility = if (currentTab == TAB_LOG) View.VISIBLE else View.GONE
             viewGuide.visibility = if (currentTab == TAB_GUIDE) View.VISIBLE else View.GONE
-            if (currentTab == TAB_DASHBOARD && StatusMonitor.isRunning && !webviewLoadedOnce) {
+            if (currentTab == TAB_DASHBOARD && StatusMonitor.isRunning &&
+                (!webviewLoadedOnce || !lastRunning)
+            ) {
                 loadDashboard()
             }
             true
@@ -370,12 +373,16 @@ class MainActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btn_start).isEnabled = !running
         findViewById<MaterialButton>(R.id.btn_stop).isEnabled = running
 
-        if (running && currentTab == TAB_DASHBOARD && !webviewLoadedOnce) {
+        // Muat dashboard saat pertama kali berjalan, atau saat server baru
+        // saja berubah berhenti -> berjalan (halaman yang keburu dimuat saat
+        // server belum siap bisa macet di "Loading...").
+        if (running && currentTab == TAB_DASHBOARD && (!webviewLoadedOnce || !lastRunning)) {
             loadDashboard()
         }
         if (!running && currentTab == TAB_DASHBOARD) {
             tvWebError.visibility = View.VISIBLE
         }
+        lastRunning = running
     }
 
     private fun refreshLog() {
