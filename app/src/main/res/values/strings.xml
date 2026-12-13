@@ -1,0 +1,83 @@
+<resources>
+    <string name="app_name">9Router Mobile</string>
+
+    <!-- Status -->
+    <string name="status_checking">MEMERIKSA…</string>
+    <string name="status_running">BERJALAN</string>
+    <string name="status_stopped">BERHENTI</string>
+    <string name="status_starting">MEMULAI…</string>
+
+    <!-- Tombol dashboard -->
+    <string name="btn_start">MULAI 9ROUTER</string>
+    <string name="btn_stop">BERHENTI</string>
+    <string name="btn_copy_local">Salin Endpoint Lokal</string>
+    <string name="btn_copy_lan">Salin Endpoint LAN</string>
+    <string name="btn_refresh">Muat ulang dashboard</string>
+
+    <!-- Info endpoint -->
+    <string name="endpoint_local">http://127.0.0.1:20128/v1</string>
+    <string name="endpoint_hint">Base URL API (OpenAI-compatible): http://127.0.0.1:20128/v1 — dipakai tool di perangkat yang sama (mis. Termux). Endpoint LAN hanya berlaku bila 9router mengikat 0.0.0.0.</string>
+    <string name="web_error">Server belum berjalan.\n\nTekan tombol MULAI 9ROUTER di atas, lalu tunggu 30–90 detik saat pertama kali (install Node.js + 9router). Dashboard akan muncul otomatis begitu server siap.</string>
+
+    <!-- Tab log -->
+    <string name="log_title">Log 9Router (live)</string>
+    <string name="log_hint">Membaca /sdcard/9router/9router.log — tekan MULAI untuk membuat log.</string>
+    <string name="log_autoscroll">Auto-scroll</string>
+    <string name="btn_clear_log">Bersihkan</string>
+    <string name="btn_share_log">Bagikan</string>
+    <string name="log_empty">(log masih kosong)</string>
+    <string name="log_cleared">Log dibersihkan</string>
+    <string name="log_shared_title">Log 9Router</string>
+
+    <!-- Tab panduan -->
+    <string name="guide_title">Panduan pertama kali</string>
+    <string name="guide_intro">9Router Mobile menjalankan server 9router melalui Termux. Ikuti langkah berikut satu kali saja:</string>
+    <string name="guide_step1_title">1. Pasang Termux (wajib)</string>
+    <string name="guide_step1_body">Gunakan Termux versi F-Droid atau GitHub (bukan versi Play Store yang kedaluwarsa). Ketuk tombol di bawah untuk membuka halaman unduhan.</string>
+    <string name="btn_open_fdroid">Buka F-Droid (Termux)</string>
+    <string name="btn_open_github">Buka GitHub (Termux)</string>
+    <string name="guide_step2_title">2. Izinkan akses penyimpanan Termux</string>
+    <string name="guide_step2_body">Buka aplikasi Termux, lalu jalankan perintah berikut (ketuk untuk menyalin). Sebuah dialog izin akan muncul — pilih Izinkan.</string>
+    <string name="guide_cmd_storage">termux-setup-storage</string>
+    <string name="guide_step3_title">3. Izinkan akses app eksternal</string>
+    <string name="guide_step3_body">Masih di Termux, jalankan perintah ini (ketuk untuk menyalin) agar 9Router Mobile boleh mengirim perintah ke Termux:</string>
+    <string name="guide_cmd_external">mkdir -p ~/.termux &amp;&amp; printf \'allow-external-apps=true\\n\' &gt;&gt; ~/.termux/termux.properties &amp;&amp; termux-reload-settings</string>
+    <string name="guide_step4_title">4. Mulai server</string>
+    <string name="guide_step4_body">Kembali ke tab Dashboard lalu tekan MULAI 9ROUTER. Pertama kali akan memasang Node.js + 9router (beberapa menit). Pantau prosesnya di tab Log.</string>
+    <string name="guide_battery_title">Tips: biarkan server tetap hidup</string>
+    <string name="guide_battery_body">Matikan optimasi baterai untuk Termux (Pengaturan → Aplikasi → Termux → Baterai → Tanpa batasan). Jangan swipe-close Termux, karena server berjalan di dalamnya. Notifikasi status akan tampil di status bar saat pemantauan aktif.</string>
+    <string name="guide_endpoint_title">Cara memakai endpoint</string>
+    <string name="guide_endpoint_body">Di tool AI (Claude Code, Cline, Cursor, dsb.) yang berjalan di perangkat yang sama atau di Termux, isi:\nEndpoint: http://127.0.0.1:20128/v1\nAPI Key: salin dari dashboard 9router.\nGunakan tombol Salin Endpoint di tab Dashboard.</string>
+    <string name="btn_copy_cmd">Salin perintah</string>
+    <string name="toast_cmd_copied">Perintah disalin — tempel di Termux lalu Enter</string>
+    <string name="toast_endpoint_copied">Endpoint disalin</string>
+
+    <!-- Dialog Termux hilang -->
+    <string name="dialog_no_termux_title">Termux belum terpasang</string>
+    <string name="dialog_no_termux_msg">Untuk menjalankan 9router di perangkat ini, aplikasi Termux harus terpasang lebih dulu. Pasang dari F-Droid atau GitHub, lalu ulangi langkah panduan (tab Panduan).</string>
+    <string name="dialog_btn_fdroid">F-Droid</string>
+    <string name="dialog_btn_github">GitHub</string>
+    <string name="dialog_btn_later">Nanti</string>
+
+    <!-- Menu bawah -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_log">Log</string>
+    <string name="nav_guide">Panduan</string>
+
+    <!-- Notifikasi -->
+    <string name="notif_channel_name">Status 9Router</string>
+    <string name="notif_channel_desc">Notifikasi status server 9Router</string>
+    <string name="notif_title">9Router Mobile</string>
+    <string name="notif_monitoring">Memantau status 9Router…</string>
+    <string name="notif_running">9Router berjalan • http://127.0.0.1:20128/v1</string>
+    <string name="notif_stopped">9Router tidak berjalan — server Termux mungkin mati</string>
+    <string name="notif_action_open">Buka aplikasi</string>
+    <string name="notif_action_stop">Hentikan pemantauan</string>
+
+    <!-- Toast / error umum -->
+    <string name="toast_storage_missing">Izin penyimpanan belum diberikan — berikan lewat Pengaturan agar app bisa menulis script dan membaca log.</string>
+    <string name="toast_start_sent">Perintah mulai dikirim ke Termux — pantau tab Log</string>
+    <string name="toast_stop_sent">Perintah berhenti dikirim ke Termux</string>
+    <string name="toast_termux_error">Gagal mengirim perintah ke Termux. Pastikan izin \"allow-external-apps\" sudah aktif (lihat tab Panduan).</string>
+    <string name="toast_no_lan_ip">IP LAN tidak ditemukan — perangkat mungkin tidak terhubung Wi-Fi</string>
+</resources>

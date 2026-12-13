@@ -1,0 +1,42 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.5"
+        android:scaleY="0.5"
+        android:translateX="27"
+        android:translateY="27">
+        <!-- Badan router (di area aman ikon adaptif) -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M20,72h68c6.6,0 12,5.4 12,12v16c0,6.6 -5.4,12 -12,12H20c-6.6,0 -12,-5.4 -12,-12V84C8,77.4 13.4,72 20,72z" />
+        <!-- Titik indikator -->
+        <path
+            android:fillColor="#FF312E81"
+            android:pathData="M30,86m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+        <!-- Antena -->
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="7"
+            android:strokeLineCap="round"
+            android:pathData="M52,72V38" />
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="7"
+            android:strokeLineCap="round"
+            android:pathData="M78,72V26" />
+        <!-- Gelombang sinyal -->
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="6"
+            android:strokeLineCap="round"
+            android:pathData="M38,32c-9,0 -16,7 -16,16" />
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="6"
+            android:strokeLineCap="round"
+            android:pathData="M92,32c9,0 16,7 16,16" />
+    </group>
+</vector>

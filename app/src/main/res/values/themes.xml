@@ -1,0 +1,9 @@
+<resources>
+    <!-- Tema dasar aplikasi (Material 3, terang/gelap otomatis) -->
+    <style name="Theme.NineRouter" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="android:navigationBarColor">@color/primary_dark</item>
+    </style>
+</resources>

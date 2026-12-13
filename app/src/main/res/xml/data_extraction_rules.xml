@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- Tanpa file sensitif; app tidak menyimpan kredensial. -->
+    </cloud-backup>
+    <device-transfer>
+        <!-- Tanpa file sensitif; app tidak menyimpan kredensial. -->
+    </device-transfer>
+</data-extraction-rules>

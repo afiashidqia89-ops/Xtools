@@ -1,0 +1,21 @@
+<resources>
+    <!-- Palet 9Router Mobile (indigo) -->
+    <color name="primary">#4F46E5</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_dark">#312E81</color>
+    <color name="accent_green">#16A34A</color>
+    <color name="accent_green_dark">#15803D</color>
+    <color name="danger">#DC2626</color>
+    <color name="danger_dark">#B91C1C</color>
+    <color name="warning">#D97706</color>
+
+    <color name="status_running_bg">#DCFCE7</color>
+    <color name="status_running_fg">#14532D</color>
+    <color name="status_stopped_bg">#FEE2E2</color>
+    <color name="status_stopped_fg">#7F1D1D</color>
+    <color name="status_starting_bg">#FEF3C7</color>
+    <color name="status_starting_fg">#78350F</color>
+
+    <color name="launcher_background">#312E81</color>
+    <color name="ic_launcher_background">#312E81</color>
+</resources>
